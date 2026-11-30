@@ -88,7 +88,11 @@ pre{min-height:130px}
 </span></div><textarea id="code" spellcheck="false" aria-label="Code editor"></textarea>
 <div class="editor-meta"><span id="editor-count">0 characters</span><span>Tab: indent · Ctrl/⌘ + Enter: run</span></div></div>
 <div class="card"><div class="bar"><span>Program input (stdin)</span><span style="color:var(--mute);font-size:12px">Optional · for input() / scanf()</span></div><textarea id="stdin" aria-label="Program input" placeholder="Type input your program should receive…" spellcheck="false"></textarea></div>
+<<<<<<< HEAD
 <div class="card"><div class="bar"><span>Program output</span><span class="toolbar"><button class="ghost" id="clear">Clear output</button><span id="status"></span></span></div><pre id="out">Press Run code (or Ctrl+Enter) to see the output here.</pre><iframe id="view" sandbox="allow-scripts" title="Preview" hidden></iframe></div>
+=======
+<div class="card"><div class="bar"><span>Output & preview</span><span class="toolbar"><button class="ghost" id="clear">Clear output</button><span id="status"></span></span></div><pre id="out">Press Run code (or Ctrl+Enter) to see the output here.</pre><iframe id="view" sandbox="allow-scripts" title="Preview" hidden></iframe></div>
+>>>>>>> 375ac4bb363833bf6d458f64f2971875c43ef275
 <div class="pager"><button class="ghost" id="bp">Previous lesson</button><button class="ghost" id="bn">Next lesson</button></div>
 </section></main>
 <script>
@@ -120,6 +124,7 @@ const L={
 "Kotlin":{r:"kotlin",l:H(`fun main() {\n    println("Hello, Captain!")\n}`)},
 "Bash":{r:"bash",l:H(`echo "Hello, Captain!"`)}
 };
+<<<<<<< HEAD
 
 // Expanded learning library: practical beginner-to-intermediate lessons for every language.
 const EXTRA={
@@ -214,6 +219,8 @@ const EXTRA_CODE={
 };
 for (const [language, lessons] of Object.entries(EXTRA_CODE)) L[language].l.push(...lessons);
 
+=======
+>>>>>>> 375ac4bb363833bf6d458f64f2971875c43ef275
 const $=s=>document.querySelector(s);
 let lang="JavaScript",idx=0,done={},fontSize=14;
 try{done=JSON.parse(localStorage.getItem("csc")||"{}")}catch(e){}
@@ -281,12 +288,22 @@ async function run(){
   }
   const sections=[];
   if(result.stdout)sections.push(result.stdout.replace(/\\s+$/,""));
+<<<<<<< HEAD
   if(result.compile_output)sections.push(result.compile_output.trim());
   if(result.stderr)sections.push(result.stderr.trim());
   if(result.message && !result.stdout && !result.compile_output && !result.stderr)sections.push(result.message.trim());
   o.textContent=sections.join("\\n\\n")||"Program finished with no output.";
   const good=result.status.id===3;
   finish(good);
+=======
+  if(result.compile_output)sections.push("COMPILE OUTPUT:\\n"+result.compile_output.trim());
+  if(result.stderr)sections.push("ERROR OUTPUT:\\n"+result.stderr.trim());
+  if(result.message)sections.push("MESSAGE:\\n"+result.message.trim());
+  o.textContent=sections.join("\\n\\n")||"Program finished with no output.";
+  const good=result.status.id===3;
+  finish(good);
+  if(result.time||result.memory)o.textContent+="\\n\\n[Execution: "+(result.time||"—")+" s · "+(result.memory||"—")+" KB]";
+>>>>>>> 375ac4bb363833bf6d458f64f2971875c43ef275
  }catch(e){
   o.textContent="Runner error: "+e.message+"\\n\\nCheck your internet connection or try again later.";
   st("Runner error","err");
